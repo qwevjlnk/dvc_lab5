@@ -1,0 +1,42 @@
+stages:
+  prepare_dataset:
+    cmd: python src/stages/prepare_dataset.py
+    deps:
+      - src/stages/prepare_dataset.py
+      - src/config.yaml
+      - data/cars.csv
+    outs:
+      - data/final.csv
+
+  data_split:
+    cmd: python src/stages/data_splite.py
+    deps:
+      - src/stages/data_splite.py
+      - src/config.yaml
+      - data/final.csv
+    outs:
+      - data/train_cars.csv
+      - data/test_cars.csv
+
+  train:
+    cmd: python src/stages/train.py
+    deps:
+      - src/stages/train.py
+      - src/model_scripts/train.py
+      - src/config.yaml
+      - data/train_cars.csv
+    outs:
+      - models/cars.joblib
+      - models/power.joblib
+
+  test_model:
+    cmd: python src/stages/test_model.py
+    deps:
+      - src/stages/test_model.py
+      - src/config.yaml
+      - data/test_cars.csv
+      - models/cars.joblib
+      - models/power.joblib
+
+metrics:
+  - dvclive/metrics.json

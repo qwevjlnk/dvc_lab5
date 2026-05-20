@@ -1,0 +1,97 @@
+schema: '2.0'
+stages:
+  prepare_dataset:
+    cmd: python src/stages/prepare_dataset.py
+    deps:
+    - path: data/cars.csv
+      hash: md5
+      md5: 92770bca1b81e9339def909673097b97
+      size: 354635
+    - path: src/config.yaml
+      hash: md5
+      md5: 8c724afa00d4edcf443ccc2798d72487
+      size: 519
+    - path: src/stages/prepare_dataset.py
+      hash: md5
+      md5: 557f19a0c095cbf17684ca7ba24b25b6
+      size: 2354
+    outs:
+    - path: data/final.csv
+      hash: md5
+      md5: 4b4bb67724474f305f4294103fc30b5f
+      size: 395152
+  data_split:
+    cmd: python src/stages/data_splite.py
+    deps:
+    - path: data/final.csv
+      hash: md5
+      md5: 4b4bb67724474f305f4294103fc30b5f
+      size: 395152
+    - path: src/config.yaml
+      hash: md5
+      md5: 8c724afa00d4edcf443ccc2798d72487
+      size: 519
+    - path: src/stages/data_splite.py
+      hash: md5
+      md5: ab8b0e0c0c613f09e20a1c8824c8e568
+      size: 1127
+    outs:
+    - path: data/test_cars.csv
+      hash: md5
+      md5: 1fa612c1985201bfea873cef90031623
+      size: 119012
+    - path: data/train_cars.csv
+      hash: md5
+      md5: 42b8d9fe8039f0af0060fc7da47a62bf
+      size: 276066
+  train:
+    cmd: python src/stages/train.py
+    deps:
+    - path: data/train_cars.csv
+      hash: md5
+      md5: 42b8d9fe8039f0af0060fc7da47a62bf
+      size: 276066
+    - path: src/config.yaml
+      hash: md5
+      md5: 8c724afa00d4edcf443ccc2798d72487
+      size: 519
+    - path: src/model_scripts/train.py
+      hash: md5
+      md5: df4ac0579772d763240ecb03acb57b78
+      size: 2361
+    - path: src/stages/train.py
+      hash: md5
+      md5: 34d38af52ebd4a5ee404ea38a922e70d
+      size: 293
+    outs:
+    - path: models/cars.joblib
+      hash: md5
+      md5: a7264ee99472ed8058ab5c515c5202bd
+      size: 274352202
+    - path: models/power.joblib
+      hash: md5
+      md5: 480079b907e65b364207782ed676745c
+      size: 805
+  test_model:
+    cmd: python src/stages/test_model.py
+    deps:
+    - path: data/test_cars.csv
+      hash: md5
+      md5: 1fa612c1985201bfea873cef90031623
+      size: 119012
+    - path: models/cars.joblib
+      hash: md5
+      md5: a7264ee99472ed8058ab5c515c5202bd
+      size: 274352202
+    - path: models/power.joblib
+      hash: md5
+      md5: 480079b907e65b364207782ed676745c
+      size: 805
+    - path: src/config.yaml
+      hash: md5
+      md5: 8c724afa00d4edcf443ccc2798d72487
+      size: 519
+    - path: src/stages/test_model.py
+      hash: md5
+      md5: 099167d67d9026be32abed706722c733
+      size: 1426
